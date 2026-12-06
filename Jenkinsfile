@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        PATH = "C:\Users\anand\AppData\Local\Programs\DockerDesktop\resources\bin"
+        PATH = "C:\\Users\\anand\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
     }
 
     stages {
