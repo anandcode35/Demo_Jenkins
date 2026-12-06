@@ -2,11 +2,16 @@
 pipeline {
     agent any
 
+    environment {
+        PATH = "C:\\Users\\anand\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+    }
+
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Code has been checked out from GitHub'
+                echo 'Fetching code from GitHub'
+                checkout scm
             }
         }
 
@@ -20,13 +25,13 @@ pipeline {
 
         stage('Build Image') {
             steps {
-                bat 'docker build -t student-app -f sait-jenkins-demo-01/Dockerfile sait-jenkins-demo-01'
+                bat 'docker build -t student-app .'
             }
         }
 
         stage('Stop Old Container') {
             steps {
-                bat 'docker rm -f student-demo 2>NUL || exit /b 0'
+                bat 'docker rm -f student-demo 2>nul || exit /b 0'
             }
         }
 
@@ -36,8 +41,9 @@ pipeline {
             }
         }
 
-        stage('Success') {
+        stage('Verify Deployment') {
             steps {
+                bat 'docker ps'
                 echo 'Application deployed successfully!'
             }
         }
